@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Results | ResumeMatch</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container wide">
+  <div class="topbar"><a class="brand" href="/"><span class="brand-icon">✦</span> ResumeMatch</a><a class="back" href="/">← New screening</a></div>
+  <section class="hero compact">
+    <p class="eyebrow">SCREENING REPORT</p>
+    <h1>Candidate <span>rankings</span></h1>
+    <p class="subtext">Candidates are sorted by their calculated match score.</p>
+  </section>
+  <section class="panel skills-panel">
+    <h2>Skills detected in job description</h2>
+    {% for skill in jd_skills %}<span class="tag">{{ skill }}</span>{% else %}<p>No known skills detected. Add terms from the built-in skill list to the job description.</p>{% endfor %}
+  </section>
+  <div class="results-head"><h2>{{ results|length }} candidate(s) analyzed</h2><a class="download" href="{{ url_for('download_csv') }}">↓ Download CSV</a></div>
+  {% for candidate in results %}
+  <section class="candidate">
+    <div class="candidate-top">
+      <div><p class="eyebrow">RANK #{{ candidate.rank }}</p><h2>{{ candidate.candidate_name }}</h2><p class="filename">{{ candidate.file_name }}</p></div>
+      <div class="score">{{ candidate.score }}<small>% MATCH</small></div>
+    </div>
+    <div class="meter"><span style="width: {{ candidate.score }}%"></span></div>
+    <div class="metrics"><div><strong>{{ candidate.skill_score }}%</strong><small>SKILL MATCH</small></div><div><strong>{{ candidate.similarity_score }}%</strong><small>TEXT SIMILARITY</small></div><div><strong>{{ candidate.experience }}</strong><small>EXPERIENCE (YEARS)</small></div></div>
+    <h3>Education detected</h3><p>{{ candidate.education|join(", ") }}</p>
+    <h3>Matched skills</h3><div>{% for skill in candidate.matched_skills %}<span class="tag good">{{ skill }}</span>{% else %}<span class="muted">No matched skills detected.</span>{% endfor %}</div>
+    <h3>Missing skills</h3><div>{% for skill in candidate.missing_skills %}<span class="tag missing">{{ skill }}</span>{% else %}<span class="muted">No missing skills detected.</span>{% endfor %}</div>
+  </section>
+  {% endfor %}
+  <p class="disclaimer">Scores are experimental screening indicators based on keyword matching and basic text similarity. They are not hiring decisions. Review original resumes and assess candidates fairly.</p>
+</main>
+</body>
+</html>

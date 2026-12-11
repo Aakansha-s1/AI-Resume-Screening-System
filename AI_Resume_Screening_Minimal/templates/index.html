@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Screening System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <div class="brand"><span class="brand-icon">✦</span> ResumeMatch</div>
+    <section class="hero">
+      <p class="eyebrow">SMART RECRUITMENT WORKSPACE</p>
+      <h1>Find the right talent<br><span>with less effort.</span></h1>
+      <p class="subtext">Compare resumes against your job description, review skill matches, and download a ranked report.</p>
+    </section>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<div class="alerts">{% for message in messages %}<p class="alert">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <form method="POST" enctype="multipart/form-data" class="panel">
+      <label for="job_description">Job description</label>
+      <textarea id="job_description" name="job_description" rows="8" placeholder="Paste the job role, responsibilities, required skills and qualifications..." required></textarea>
+      <label for="resumes">Candidate resumes</label>
+      <input id="resumes" type="file" name="resumes" accept=".pdf,.docx,.txt" multiple required>
+      <p class="hint">Supported formats: PDF, DOCX, TXT · Select multiple files</p>
+      <button type="submit">Analyze resumes <span>→</span></button>
+    </form>
+    <footer>AI-assisted screening prototype · Recruiters should independently review every application.</footer>
+  </main>
+</body>
+</html>
